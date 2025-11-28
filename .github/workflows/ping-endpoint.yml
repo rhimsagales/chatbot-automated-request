@@ -1,0 +1,16 @@
+name: Ping Endpoint Every 5 Minutes
+
+on:
+  schedule:
+    # Run every 5 minutes, Monday–Friday
+    - cron: "*/5 * * * 1-5"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send GET request
+        run: |
+          curl "https://compliance-chat-bot.onrender.com/"
